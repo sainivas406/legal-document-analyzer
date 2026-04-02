@@ -1,0 +1,2 @@
+cd "C:\Users\HOME\OneDrive\Desktop\legal-document-analyzer"
+python app.py

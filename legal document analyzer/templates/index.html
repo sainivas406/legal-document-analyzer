@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Legal Document Analyzer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            padding: 20px;
+        }
+        .container {
+            width: 85%;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        h1, h2 {
+            color: #333;
+        }
+        button {
+            padding: 10px 15px;
+            background: blue;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+        .section {
+            margin-top: 20px;
+            padding: 10px;
+            background: #f9f9f9;
+            border-radius: 8px;
+        }
+        .label {
+            display: inline-block;
+            padding: 4px 8px;
+            background: green;
+            color: white;
+            border-radius: 5px;
+            margin-bottom: 5px;
+        }
+        hr {
+            border: 0;
+            border-top: 1px solid #ddd;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Legal Document Analyzer</h1>
+
+        <div class="section">
+            <h2>Project Objective</h2>
+            <p>This project extracts clauses and legal entities from legal documents.</p>
+        </div>
+
+        <div class="section">
+            <h2>Dataset Suggestions</h2>
+            <p><strong>CaseLaw Access Project</strong> and <strong>ILDC Dataset</strong> can be used as sample legal document sources for testing this analyzer.</p>
+        </div>
+
+        <form action="/analyze" method="POST" enctype="multipart/form-data">
+            <input type="file" name="document" required>
+            <button type="submit">Analyze</button>
+        </form>
+
+        {% if text %}
+        <div class="section">
+            <h2>Uploaded Document Text</h2>
+            <p>{{ text }}</p>
+        </div>
+
+        <div class="section">
+            <h2>Extracted Legal Entities</h2>
+            <p><strong>Case Number:</strong> {{ case_number }}</p>
+            <p><strong>Sections / Articles:</strong> {{ sections }}</p>
+            <p><strong>Dates:</strong> {{ dates }}</p>
+            <p><strong>Courts:</strong> {{ courts }}</p>
+            <p><strong>Judges:</strong> {{ judges }}</p>
+        </div>
+
+        <div class="section">
+            <h2>Extracted Clauses</h2>
+            {% for clause, label in clauses %}
+                <p><span class="label">{{ label }}</span><br>{{ clause }}</p>
+                <hr>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
